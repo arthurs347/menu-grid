@@ -1,0 +1,21 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show toolchain
+        run: swift --version
+      - name: Build app bundle
+        run: ./scripts/build-app.sh
+      - name: Check bundle
+        run: |
+          test -x build/MenuGrid.app/Contents/MacOS/MenuGrid
+          plutil -lint build/MenuGrid.app/Contents/Info.plist
+          codesign --verify --verbose build/MenuGrid.app
