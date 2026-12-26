@@ -8,6 +8,8 @@
     <string>MenuGrid</string>
     <key>CFBundleExecutable</key>
     <string>MenuGrid</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.arthurs347.MenuGrid</string>
     <key>CFBundleInfoDictionaryVersion</key>
